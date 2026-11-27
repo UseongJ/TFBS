@@ -1,0 +1,50 @@
+name: Build thesis PDFs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'LatexSources/**'
+      - '.github/workflows/build-thesis.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thesis-pdf-main
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended texlive-xetex texlive-lang-korean fonts-nanum
+      - name: Compile English and Korean theses
+        working-directory: LatexSources
+        run: |
+          mkdir -p build
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main_EN.tex
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build main_KOR.tex
+          for log in build/main_EN.log build/main_KOR.log; do
+            if grep -E 'LaTeX Warning: (There were undefined references|Citation .* undefined|Reference .* undefined)|Missing character: There is no' "$log"; then
+              echo "Unresolved references or missing glyphs in $log"
+              exit 1
+            fi
+          done
+          cp build/main_EN.pdf ../paper_EN.pdf
+          cp build/main_KOR.pdf ../paper_KOR.pdf
+      - name: Commit PDFs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add paper_EN.pdf paper_KOR.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: rebuild thesis PDFs from LaTeX sources"
+            git push origin HEAD:main
+          fi
