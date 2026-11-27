@@ -19,7 +19,7 @@ Cross-asset empirical evidence · Fractional calculus · Numerical PDEs
 
 Can a time-nonlocal extension of the classical Black–Scholes model reduce pricing errors on unseen option strikes?
 
-This research investigates the **Tempered Fractional Black–Scholes (TFBS)** model, which replaces the classical time derivative with a tempered Caputo fractional derivative. The model separates the shape of fractional memory from its rate of decay and evaluates whether this additional flexibility improves validation pricing accuracy.
+The research began with the Fractional Black–Scholes (FBS) model. Preliminary experiments revealed unstable fractional-order estimates and fluctuating pricing errors, particularly for short maturities. This motivated the introduction of exponential tempering, leading to the **Tempered Fractional Black–Scholes (TFBS)** model, which replaces the classical time derivative with a tempered Caputo fractional derivative. The model separates the shape of fractional memory from its rate of decay and evaluates whether this additional flexibility improves validation pricing accuracy.
 
 Rather than proposing TFBS as a universal replacement for Black–Scholes, the study treats it as a **reduced-form diagnostic framework** for investigating maturity-dependent and asset-specific patterns in option surfaces.
 
@@ -130,14 +130,9 @@ cd TFBS
 python -m pip install -r requirements.txt
 ```
 
-Open the notebooks using a Jupyter-compatible environment:
+Open [TFBS.ipynb](./notebooks/TFBS.ipynb) in a Jupyter-compatible environment from the repository root or notebook directory. The unified notebook includes the FBS special case (lambda = 0), an optional controlled FBS–TFBS comparison, the final live experiment, and the five thesis figure generators. By default it uses the [recovered historical results](./results/recovered/) to recreate the figures without downloading current market data. Live experiments are opt-in and save to a separate directory. Original market quotes have not been recovered; the historical CSVs contain displayed result precision only.
 
-| Notebook | Link |
-| :--- | :--- |
-| TFBS | [TFBS.ipynb](./notebooks/TFBS.ipynb) |
-| TFBS v2 | [TFBSv2.ipynb](./notebooks/TFBSv2.ipynb) |
-
-See the thesis for numerical settings, calibration details, and limitations. Exact reproduction may depend on the availability of the original option-chain data.
+The original final notebook, including its execution outputs, is preserved in [Git history](https://github.com/UseongJ/TFBS/blob/48875c9c06f113c16fc7ff20b25f25cb1f75c5a4/notebooks/TFBSv2.ipynb).
 
 ## Repository structure
 
@@ -158,8 +153,13 @@ See the thesis for numerical settings, calibration details, and limitations. Exa
 │   ├── main_EN.tex
 │   └── main_KOR.tex
 ├── notebooks/
-│   ├── TFBS.ipynb
-│   └── TFBSv2.ipynb
+│   └── TFBS.ipynb
+├── results/
+│   └── recovered/
+│       ├── README.md
+│       ├── asset_parameters.csv
+│       ├── expiry_final.csv
+│       └── summary_final.csv
 ├── paper_EN.pdf
 ├── paper_KOR.pdf
 ├── README.md
