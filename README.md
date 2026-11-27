@@ -2,6 +2,8 @@
 
 # Tempered Fractional Black–Scholes
 
+[![한국어](https://img.shields.io/badge/Language-한국어-555555)](./README_KOR.md)
+
 **A diagnostic pricing framework for memory-tempering effects in option surfaces**
 
 Cross-asset empirical evidence · Fractional calculus · Numerical PDEs
@@ -116,6 +118,7 @@ Short-maturity results are especially sensitive to small samples (one expiry per
 | Figure | Description |
 | :--- | :--- |
 | [Cross-asset improvement heatmap](./LatexSources/figures/fig7_1_cross_asset_improvement_heatmap.pdf) | Relative validation RMSE by asset and maturity |
+| [Medium-bucket improvement](./LatexSources/figures/fig7_2_medium_improvement.pdf) | Validation improvement for medium maturities |
 | [Selected RMSE term structures](./LatexSources/figures/fig7_3_selected_rmse_term_structures.pdf) | Pricing performance across expiries |
 | [Fractional order by asset](./LatexSources/figures/fig7_4a_alpha_by_asset.pdf) | Estimated fractional-order patterns |
 | [Tempering parameter heatmap](./LatexSources/figures/fig7_4b_lambda_bucket_heatmap.pdf) | Estimated tempering patterns |
@@ -163,6 +166,7 @@ The original final notebook, including its execution outputs, is preserved in [G
 ├── paper_EN.pdf
 ├── paper_KOR.pdf
 ├── README.md
+├── README_KOR.md
 └── requirements.txt
 ```
 <!-- AUTO-GENERATED-FILE-TREE:END -->
