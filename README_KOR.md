@@ -82,7 +82,7 @@ TFBS PDE는 시간 방향의 L1 유형 이산화와 공간 방향의 유한차�
 검증 RMSE의 상대적 감소율:
 
 $$
-\mathrm{Improvement}(\%)=100\left(1-\frac{\mathrm{RMSE}_{TFBS}}{\mathrm{RMSE}_{BS}}\right).
+\mathrm{Improvement}=100\left(1-\frac{\mathrm{RMSE}_{\mathrm{TFBS}}}{\mathrm{RMSE}_{\mathrm{BS}}}\right).
 $$
 
 양수는 TFBS의 성능이 더 우수함을, 음수는 Black–Scholes의 성능이 더 우수함을 의미한다.
