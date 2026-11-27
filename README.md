@@ -63,18 +63,6 @@ Setting $\lambda=0$ recovers the untempered fractional kernel.
 
 ## Empirical methodology
 
-```mermaid
-flowchart TD
-    A[Observed call option chains] --> B[Group by asset and expiry]
-    B --> C[Calibration strikes]
-    B --> D[Held-out validation strikes]
-    C --> E[Calibrate BS and TFBS]
-    E --> F[Price validation strikes]
-    D --> G[Compare validation RMSE]
-    F --> G
-    G --> H[Cross-asset and maturity analysis]
-```
-
 The TFBS PDE is solved using an L1-type time discretization and spatial finite differences, yielding a tridiagonal linear system at each time step. Model performance is evaluated on held-out strikes rather than calibration errors.
 
 | Asset universe | Tickers |
