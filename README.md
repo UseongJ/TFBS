@@ -84,7 +84,7 @@ The TFBS PDE is solved using an L1-type time discretization and spatial finite d
 Relative reduction in validation RMSE:
 
 $$
-\mathrm{Improvement}(\%)=100\left(1-\frac{\mathrm{RMSE}_{TFBS}}{\mathrm{RMSE}_{BS}}\right).
+\mathrm{Improvement}=100\left(1-\frac{\mathrm{RMSE}_{\mathrm{TFBS}}}{\mathrm{RMSE}_{\mathrm{BS}}}\right).
 $$
 
 Positive values favor TFBS; negative values favor Black–Scholes.
