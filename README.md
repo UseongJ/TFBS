@@ -130,7 +130,7 @@ cd TFBS
 python -m pip install -r requirements.txt
 ```
 
-Open [TFBS.ipynb](./notebooks/TFBS.ipynb) in a Jupyter-compatible environment from the repository root or notebook directory. The unified notebook includes the FBS special case (lambda = 0), an optional controlled FBS–TFBS comparison, the final live experiment, and the five thesis figure generators. By default it uses the [recovered historical results](./results/recovered/) to recreate the figures without downloading current market data. Live experiments are opt-in and save to a separate directory. Original market quotes have not been recovered; the historical CSVs contain displayed result precision only.
+Open [TFBS.ipynb](./notebooks/TFBS.ipynb) in a Jupyter-compatible environment from the repository root or notebook directory. The unified notebook includes the FBS special case (lambda = 0), an optional controlled FBS–TFBS comparison, the final live experiment, and the five thesis figure generators. By default it uses the [archived historical results](./results/archive/) to recreate the figures without downloading current market data. Live experiments are opt-in and save to a separate directory. The archive contains derived results at the precision displayed in the original notebook, not strike-level market quotes.
 
 The original final notebook, including its execution outputs, is preserved in [Git history](https://github.com/UseongJ/TFBS/blob/48875c9c06f113c16fc7ff20b25f25cb1f75c5a4/notebooks/TFBSv2.ipynb).
 
@@ -155,7 +155,7 @@ The original final notebook, including its execution outputs, is preserved in [G
 ├── notebooks/
 │   └── TFBS.ipynb
 ├── results/
-│   └── recovered/
+│   └── archive/
 │       ├── README.md
 │       ├── asset_parameters.csv
 │       ├── expiry_final.csv
